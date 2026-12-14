@@ -172,6 +172,7 @@ export default {
       participantID: '',
       experimentStartTime: null,
       experimentDuration: '',
+      isSubmitting: false,
 
       // ==================================================
       // COMPREHENSION TRIALS
@@ -752,6 +753,19 @@ export default {
     // ==================================================
 
     async saveDemographics(data) {
+
+       // ------------------------------------------------
+      // PREVENT DOUBLE SUBMISSION
+      // ------------------------------------------------
+
+        if (this.isSubmitting) {
+          console.warn(
+            'Doppelte Übermittlung verhindert!'
+          )
+          return
+        }
+
+        this.isSubmitting = true
 
       console.log(
         'SAVE DEMOGRAPHICS'
